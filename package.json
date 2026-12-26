@@ -1,22 +1,45 @@
 {
-  "name": "be-app",
+  "name": "be-singrauli",
   "version": "1.0.0",
-  "main": "index.ts",
+  "main": "expo-router/entry",
   "dependencies": {
+    "@expo-google-fonts/noto-sans": "^0.4.2",
+    "@expo/vector-icons": "^15.0.2",
+    "@react-native-async-storage/async-storage": "2.2.0",
     "expo": "~58.1.5",
+    "expo-asset": "~58.0.21",
+    "expo-constants": "~58.0.16",
+    "expo-file-system": "~58.0.18",
+    "expo-font": "~58.0.12",
+    "expo-intent-launcher": "~58.0.3",
+    "expo-linear-gradient": "~58.0.4",
+    "expo-linking": "~58.0.18",
+    "expo-notifications": "~58.1.12",
+    "expo-router": "~58.1.2",
+    "expo-sharing": "~58.0.25",
+    "expo-splash-screen": "~58.0.16",
     "expo-status-bar": "~58.0.6",
     "react": "19.3.0",
-    "react-native": "0.88.2"
+    "react-dom": "19.3.0",
+    "react-native": "0.88.2",
+    "react-native-safe-area-context": "~5.11.1",
+    "react-native-screens": "~4.31.0",
+    "react-native-svg": "15.16.0",
+    "react-native-web": "~0.21.4"
   },
   "devDependencies": {
+    "@types/node": "^22.20.8",
     "@types/react": "~19.3.0",
     "typescript": "~6.0.3"
   },
   "scripts": {
     "start": "expo start",
-    "android": "expo start --android",
-    "ios": "expo start --ios",
-    "web": "expo start --web"
+    "android": "expo run:android",
+    "ios": "expo run:ios",
+    "web": "expo start --web",
+    "typecheck": "tsc",
+    "test": "node --test tests/*.test.ts",
+    "check": "npm run typecheck && npm test"
   },
   "private": true
 }

@@ -1,25 +1,36 @@
 {
   "expo": {
-    "name": "be-app",
-    "slug": "be-app",
+    "name": "BE Singrauli",
+    "slug": "be-singrauli",
+    "scheme": "besingrauli",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.tanaymehto.besingrauli",
+      "infoPlist": { "ITSAppUsesNonExemptEncryption": false }
     },
     "android": {
+      "package": "com.tanaymehto.besingrauli",
+      "versionCode": 1,
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
-        "foregroundImage": "./assets/android-icon-foreground.png",
-        "backgroundImage": "./assets/android-icon-background.png",
-        "monochromeImage": "./assets/android-icon-monochrome.png"
+        "backgroundColor": "#0A2F6E",
+        "foregroundImage": "./assets/icon-foreground.png",
+        "monochromeImage": "./assets/icon-mono.png"
       },
-      "predictiveBackGestureEnabled": false
+      "blockedPermissions": ["android.permission.SYSTEM_ALERT_WINDOW"]
     },
-    "web": {
-      "favicon": "./assets/favicon.png"
-    }
+    "web": { "favicon": "./assets/icon.png", "output": "single" },
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      "expo-asset",
+      "expo-sharing",
+      ["expo-splash-screen", { "backgroundColor": "#0A2F6E", "image": "./assets/icon-foreground.png", "imageWidth": 220 }],
+      ["expo-notifications", { "icon": "./assets/icon-mono.png", "color": "#0A2F6E" }]
+    ],
+    "extra": { "scheduleUrl": "" }
   }
 }

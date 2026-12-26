@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "events": [
+    {
+      "id": "assessment-start",
+      "start": "2027-01-03T08:30:00+05:30",
+      "title": "Business Excellence Assessment begins"
+    }
+  ],
+  "announcements": []
+}
