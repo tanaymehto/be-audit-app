@@ -28,6 +28,28 @@ export const welcome: { name: string; designation: string; paragraphs: string[] 
 export const team: Person[] = [];
 export const contacts: Contact[] = [];
 export const siteInfo: Section[] = [];
+
+export type SiteLocation = { id: string; name: string; place: string; address: string; latitude: number; longitude: number };
+
+// Pins taken from the Google Maps links for each place.
+export const siteLocations: SiteLocation[] = [
+  {
+    id: 'plant',
+    name: 'Plant (Admin Block)',
+    place: 'NTPC Singrauli Admin Building',
+    address: '3PX3+VJC, Kota, Uttar Pradesh 231222',
+    latitude: 24.0996932,
+    longitude: 82.704,
+  },
+  {
+    id: 'guest-house',
+    name: 'Guest House',
+    place: 'Siddharth Bhawan Guest House',
+    address: 'SSTPS, NTPC, Shakti Nagar, Kota, Uttar Pradesh 231222',
+    latitude: 24.1136169,
+    longitude: 82.6872598,
+  },
+];
 export const places: Place[] = [];
 export const about: Section[] = [];
 

@@ -8,6 +8,7 @@ Android and iPhone app for the Business Excellence Assessment at NTPC Singrauli,
 | --- | --- |
 | Schedule and announcements | `content/schedule.json` |
 | Welcome message, team, contacts, site guide, places, about | `content/content.ts` |
+| Plant and guest house pins | `siteLocations` in `content/content.ts` |
 | PDFs | put the file in `documents/`, then set `file: require('../documents/<name>.pdf')` in `content/content.ts` |
 
 Each schedule entry needs a unique `id`, a `title` and a `start` with its time zone, such as `2027-01-03T08:30:00+05:30`. `end`, `venue` and `details` are optional.

@@ -3,34 +3,64 @@
     "name": "BE Singrauli",
     "slug": "be-singrauli",
     "scheme": "besingrauli",
-    "version": "1.0.1",
+    "version": "1.1.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.tanaymehto.besingrauli",
-      "infoPlist": { "ITSAppUsesNonExemptEncryption": false }
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
     },
     "android": {
       "package": "com.tanaymehto.besingrauli",
-      "versionCode": 2,
+      "versionCode": 3,
       "adaptiveIcon": {
         "backgroundColor": "#0A2F6E",
         "foregroundImage": "./assets/icon-foreground.png",
         "monochromeImage": "./assets/icon-mono.png"
       },
-      "blockedPermissions": ["android.permission.SYSTEM_ALERT_WINDOW"]
+      "blockedPermissions": [
+        "android.permission.SYSTEM_ALERT_WINDOW"
+      ]
     },
-    "web": { "favicon": "./assets/icon.png", "output": "single" },
+    "web": {
+      "favicon": "./assets/icon.png",
+      "output": "single"
+    },
     "plugins": [
       "expo-router",
       "expo-font",
       "expo-asset",
       "expo-sharing",
-      ["expo-splash-screen", { "backgroundColor": "#0A2F6E", "image": "./assets/icon-foreground.png", "imageWidth": 220 }],
-      ["expo-notifications", { "icon": "./assets/icon-mono.png", "color": "#0A2F6E" }]
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#0A2F6E",
+          "image": "./assets/icon-foreground.png",
+          "imageWidth": 220
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/icon-mono.png",
+          "color": "#0A2F6E"
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Your location is used to show how far you are from the plant and the guest house.",
+          "locationAlwaysPermission": false,
+          "locationAlwaysAndWhenInUsePermission": false
+        }
+      ]
     ],
-    "extra": { "scheduleUrl": "" }
+    "extra": {
+      "scheduleUrl": ""
+    }
   }
 }
