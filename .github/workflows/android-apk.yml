@@ -23,6 +23,7 @@ jobs:
           distribution: temurin
           java-version: 17
           cache: gradle
+          cache-dependency-path: package-lock.json
       - run: npm ci
       - run: npm run check
       - run: npx expo prebuild --platform android --no-install
