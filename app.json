@@ -3,7 +3,7 @@
     "name": "BE Singrauli",
     "slug": "be-singrauli",
     "scheme": "besingrauli",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
@@ -14,7 +14,7 @@
     },
     "android": {
       "package": "com.tanaymehto.besingrauli",
-      "versionCode": 1,
+      "versionCode": 2,
       "adaptiveIcon": {
         "backgroundColor": "#0A2F6E",
         "foregroundImage": "./assets/icon-foreground.png",

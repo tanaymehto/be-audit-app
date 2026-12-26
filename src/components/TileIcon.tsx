@@ -54,7 +54,7 @@ const icons = {
       <Path d="M15 51.5 h38" stroke="#B9C9DE" strokeWidth={1.2} />
       <Path d="M41 50 h8 v13 l-4 -3.5 l-4 3.5 Z" fill="#FFC21A" />
       <SvgText x={32} y={21} fontSize={11} fontWeight="bold" fill="#fff" textAnchor="middle">NBEM</SvgText>
-      <SvgText x={32} y={35} fontSize={12} fontWeight="bold" fill="#FFE500" textAnchor="middle">2012</SvgText>
+      <SvgText x={32} y={35} fontSize={12} fontWeight="bold" fill="#FFE500" textAnchor="middle">2021</SvgText>
     </>
   ),
   report: (

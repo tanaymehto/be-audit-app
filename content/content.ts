@@ -36,7 +36,7 @@ export type AppDocument = { id: DocumentId; title: string; description: string; 
 
 // To add a PDF: put it in /documents and set file: require('../documents/<name>.pdf')
 export const documents: AppDocument[] = [
-  { id: 'nbem', title: 'NBEM-2012 Model', description: 'NTPC Business Excellence Model', fileName: 'NBEM-2012 Model.pdf', file: null },
+  { id: 'nbem', title: 'NBEM-2021 Model', description: 'NTPC Business Excellence Model', fileName: 'NBEM-2021 Model.pdf', file: null },
   { id: 'position-report', title: 'Singrauli Position Report', description: 'Station position report for the assessment', fileName: 'Singrauli Position Report.pdf', file: null },
   { id: 'shakti', title: 'Singrauli Shakti Doc', description: 'Singrauli Shakti document', fileName: 'Singrauli Shakti Doc.pdf', file: null },
 ];

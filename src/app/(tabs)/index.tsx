@@ -14,7 +14,7 @@ const tiles: { label: string; icon: TileIconName; href: Href; tint: [string, str
   { label: 'Welcome\nMessage from\nBUH', icon: 'welcome', href: '/welcome', tint: ['#FFFFFF', '#E3F1FF'], accent: '#46A6FF' },
   { label: 'Assessment\nTeam', icon: 'team', href: '/team', tint: ['#FFFFFF', '#ECE7FC'], accent: '#A483F2' },
   { label: 'BE Assessment\nSchedule', icon: 'schedule', href: '/schedule', tint: ['#FFFDF6', '#FFF3D6'], accent: '#FFCB2E' },
-  { label: 'NBEM-2012\nModel', icon: 'model', href: '/document/nbem', tint: ['#FFFFFF', '#E1F2FF'], accent: '#4FDCCB' },
+  { label: 'NBEM-2021\nModel', icon: 'model', href: '/document/nbem', tint: ['#FFFFFF', '#E1F2FF'], accent: '#4FDCCB' },
   { label: 'Singrauli\nPosition\nReport', icon: 'report', href: '/document/position-report', tint: ['#FFFFFF', '#DDEEFF'], accent: '#38AEFF' },
   { label: 'Singrauli\nShakti Doc', icon: 'shakti', href: '/document/shakti', tint: ['#FFFFFF', '#FFE6EE'], accent: '#FF76A6' },
   { label: 'Important\nContact Nos', icon: 'contacts', href: '/contacts', tint: ['#FFFFFF', '#F0EAFE'], accent: '#B183FA' },
