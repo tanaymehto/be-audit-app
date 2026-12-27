@@ -5,10 +5,9 @@ import { station } from '../../content/content';
 import { color, font } from '../lib/theme';
 
 const PHOTO_RATIO = 552 / 1612;
-const ZOOM = 1.18; // a little wider than the screen, so the plant reads well on a phone
 
 export function Hero({ width, inset, scale: s }: { width: number; inset: number; scale: number }) {
-  const photoW = width * ZOOM;
+  const photoW = width;
   const photoH = photoW * PHOTO_RATIO;
   // 39% of the photo is open sky; the header text sits on it.
   const skyTop = Math.max(inset + 56 * s, photoH * 0.39);
@@ -19,7 +18,7 @@ export function Hero({ width, inset, scale: s }: { width: number; inset: number;
       <View style={{ height, overflow: 'hidden' }}>
         <Image
           source={require('../../assets/hero.jpg')}
-          style={{ position: 'absolute', bottom: 0, left: -(photoW - width) / 2, width: photoW, height: photoH }}
+          style={{ position: 'absolute', bottom: 0, left: 0, width: photoW, height: photoH }}
           accessibilityLabel="Singrauli Super Thermal Power Station"
         />
         <View style={[styles.header, { top: inset + 6 * s, paddingHorizontal: 14 * s, gap: 11 * s }]}>

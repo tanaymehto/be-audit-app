@@ -22,8 +22,8 @@ export function Tile({ label, icon, tint, accent, width, height, scale: s, onPre
           <Path d="M100 0 C84 34 48 54 0 60 L100 60 Z" fill={accent} />
         </Svg>
         <View style={{ alignItems: 'center', gap: 5 * s }}>
-          <TileIcon name={icon} size={Math.min(height * 0.47, 62 * s)} />
-          <Text maxFontSizeMultiplier={1.15} style={[styles.label, { fontSize: 13 * s, lineHeight: 16.5 * s }]}>{label}</Text>
+          <TileIcon name={icon} size={Math.min(height * 0.44, 62 * s)} />
+          <Text maxFontSizeMultiplier={1} style={[styles.label, { fontSize: 13 * s, lineHeight: 16.5 * s }]}>{label}</Text>
         </View>
       </LinearGradient>
     </Pressable>

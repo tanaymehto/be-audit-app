@@ -35,7 +35,7 @@ export default function Home() {
   const aboutH = 48 * s;
   // The tiles share whatever height is left, so the whole menu fits one screen where it can.
   const free = viewport - heroHeight - 52 * s - aboutH - gap * 5 - 8 * s;
-  const tileH = Math.min(Math.max(free / 3, 112 * s), 150 * s);
+  const tileH = Math.min(Math.max(free / 3, 122 * s), 150 * s);
 
   return (
     <View style={{ flex: 1, backgroundColor: '#fff' }}>

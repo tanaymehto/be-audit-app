@@ -41,7 +41,7 @@ function Item({ label, icon, on, divider, onPress }: { label: string; icon: Icon
     <Pressable style={styles.item} onPress={onPress} accessibilityRole="button" accessibilityState={{ selected: on }} accessibilityLabel={label}>
       {divider && <View style={styles.divider} />}
       <MaterialCommunityIcons name={icon} size={25} color={tint} />
-      <Text maxFontSizeMultiplier={1.1} numberOfLines={1} style={[styles.label, { color: tint }]}>{label}</Text>
+      <Text maxFontSizeMultiplier={1.1} numberOfLines={1} adjustsFontSizeToFit style={[styles.label, { color: tint }]}>{label}</Text>
       <View style={[styles.underline, on && { backgroundColor: color.yellow }]} />
     </Pressable>
   );

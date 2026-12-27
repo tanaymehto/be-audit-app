@@ -39,7 +39,7 @@ export default function Welcome() {
 const styles = StyleSheet.create({
   portrait: { alignItems: 'center' },
   photo: { width: 270, height: 300, borderRadius: 24, borderWidth: 3, borderColor: '#F5B800' },
-  plate: { backgroundColor: color.navy, borderRadius: 12, borderWidth: 2, borderColor: '#F5B800', paddingVertical: 8, paddingHorizontal: 22, marginTop: -22, alignItems: 'center' },
+  plate: { backgroundColor: color.navy, borderRadius: 12, borderWidth: 2, borderColor: '#F5B800', paddingVertical: 8, paddingHorizontal: 22, marginTop: 10, alignItems: 'center' },
   name: { fontFamily: font.bold, fontSize: 17, lineHeight: 25, color: '#fff' },
   designation: { fontFamily: font.semi, fontSize: 14, lineHeight: 21, color: color.yellow },
   greeting: { fontFamily: font.bold, fontSize: 17, lineHeight: 25, color: color.navy, marginBottom: 4 },
