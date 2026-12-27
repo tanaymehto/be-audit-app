@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { siteLocations } from '../content/content.ts';
 import { directionsUrl, distanceBetween, formatDistance } from '../src/lib/geo.ts';
 
-const [plant, guestHouse] = siteLocations;
+const plant = { latitude: 24.0996932, longitude: 82.704 };
+const guestHouse = { latitude: 24.1136169, longitude: 82.6872598 };
 
 test('distance matches a known value', () => {
   // One degree of latitude is about 111.2 km.

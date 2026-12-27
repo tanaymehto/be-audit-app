@@ -14,7 +14,7 @@ export const assessmentDays = [
   '2027-01-03', '2027-01-04', '2027-01-05', '2027-01-06', '2027-01-07', '2027-01-08', '2027-01-09',
 ];
 
-export type Person = { name: string; role: string; organisation?: string };
+export type Person = { name: string; role: string; year: string; photo: number };
 export type Contact = { name: string; role?: string; phone: string };
 export type Section = { heading: string; body: string };
 export type Place = { name: string; description: string; distance?: string; mapQuery?: string };
@@ -25,7 +25,15 @@ export const welcome: { name: string; designation: string; paragraphs: string[] 
   paragraphs: [],
 };
 
-export const team: Person[] = [];
+/** The first two are shown large; everyone after them shares one row. */
+export const team: Person[] = [
+  { name: 'Mr. Purshotam Mujumdar', role: 'Quality Champion', year: '2025-26', photo: require('../assets/team/mujumdar.jpg') },
+  { name: 'Mr. J C Narayanappa', role: 'Senior Assessor', year: '2025-26', photo: require('../assets/team/narayanappa.jpg') },
+  { name: 'Mr. Lingam Venkat Reddy', role: 'Assessor', year: '2025-26', photo: require('../assets/team/reddy.jpg') },
+  { name: 'Mr. Gaurav Kumar', role: 'Assessor', year: '2025-26', photo: require('../assets/team/kumar.jpg') },
+  { name: 'Mr. Amar Kumar Prasad', role: 'Assessor', year: '2025-26', photo: require('../assets/team/prasad.jpg') },
+  { name: 'Mr. Shailendra Bhardwaj', role: 'Assessor', year: '2025-26', photo: require('../assets/team/bhardwaj.jpg') },
+];
 export const contacts: Contact[] = [];
 export const siteInfo: Section[] = [];
 
