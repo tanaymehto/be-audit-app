@@ -30,7 +30,7 @@ export const welcome = {
   // Text between ** marks is shown in bold.
   paragraphs: [
     'It gives me immense pleasure to welcome you and the entire Peer Assessment Team to NTPC Singrauli for the **Business Excellence Assessment 2025–26.**',
-    'Guided by our motto, **“Singrauli Shines, Excellence Defines”**, we continuously strive for excellence through innovation, operational performance, sustainability and stakeholder engagement.',
+    'Guided by our motto, **“Singrauli Shines Excellence Defines”**, we continuously strive for excellence through innovation, operational performance, sustainability and stakeholder engagement.',
     'We consider this assessment a valuable opportunity for introspection and learning. Your experience, objective evaluation and constructive insights will help us identify areas for improvement and further strengthen our Business Excellence journey.',
     'We look forward to meaningful interactions during your visit and hope your stay at Singrauli will be both professionally enriching and personally pleasant.',
     'It is our privilege to host you, and we sincerely appreciate your valuable time and contribution.',
@@ -150,7 +150,7 @@ export const about = {
       body: 'Decades on, with a present capacity of 2,000 MW, we still stand alongside NTPC’s newest stations. Disciplined maintenance, timely modernisation and a committed team keep us strong, and new 2×800 MW units are now being built for the future.',
     },
   ],
-  tagline: 'Singrauli Shines, Excellence Defines',
+  tagline: 'Singrauli Shines Excellence Defines',
 };
 
 export type DocumentId = 'nbem' | 'position-report' | 'shakti';
