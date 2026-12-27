@@ -1,10 +1,327 @@
 {
-  "version": 1,
+  "version": 2,
   "events": [
     {
-      "id": "assessment-start",
-      "start": "2027-01-03T08:30:00+05:30",
-      "title": "Business Excellence Assessment begins"
+      "id": "arrival",
+      "day": "2027-01-03",
+      "title": "Arrival of Assessors"
+    },
+    {
+      "id": "check-in",
+      "day": "2027-01-03",
+      "title": "Welcome and Check-in at Guest House"
+    },
+    {
+      "id": "d4-0900",
+      "start": "2027-01-04T09:00:00+05:30",
+      "onwards": true,
+      "title": "Internal Meeting among Assessors",
+      "venue": "GH Meeting Hall"
+    },
+    {
+      "id": "d5-0830",
+      "start": "2027-01-05T08:30:00+05:30",
+      "end": "2027-01-05T09:00:00+05:30",
+      "title": "Breakfast at Guest House",
+      "details": "Assessors, Guides & BE Team"
+    },
+    {
+      "id": "d5-0900",
+      "start": "2027-01-05T09:00:00+05:30",
+      "end": "2027-01-05T09:15:00+05:30",
+      "title": "Tree Plantation",
+      "venue": "Administrative Lawn",
+      "details": "With SMC Members & BE Coordinators"
+    },
+    {
+      "id": "d5-0915",
+      "start": "2027-01-05T09:15:00+05:30",
+      "end": "2027-01-05T10:00:00+05:30",
+      "title": "Opening Presentation",
+      "venue": "Library Auditorium"
+    },
+    {
+      "id": "d5-1000",
+      "start": "2027-01-05T10:00:00+05:30",
+      "end": "2027-01-05T10:15:00+05:30",
+      "title": "High Tea",
+      "venue": "Library Hall"
+    },
+    {
+      "id": "d5-1015",
+      "start": "2027-01-05T10:15:00+05:30",
+      "end": "2027-01-05T11:00:00+05:30",
+      "title": "Meeting with Head of Project",
+      "venue": "HOP Office"
+    },
+    {
+      "id": "d5-1100",
+      "start": "2027-01-05T11:00:00+05:30",
+      "end": "2027-01-05T11:45:00+05:30",
+      "title": "Interaction with Core Committee on Leadership & Strategy",
+      "venue": "Sankalp Conference Hall",
+      "details": "With SMC members & BI group. Co-ordinator: P&S"
+    },
+    {
+      "id": "d5-1145",
+      "start": "2027-01-05T11:45:00+05:30",
+      "end": "2027-01-05T12:30:00+05:30",
+      "title": "Interaction with Core Committee on Business Results",
+      "venue": "Sankalp Conference Hall",
+      "details": "With SMC members. Co-ordinator: EEMG"
+    },
+    {
+      "id": "d5-1230",
+      "start": "2027-01-05T12:30:00+05:30",
+      "end": "2027-01-05T13:00:00+05:30",
+      "title": "Plant & Control Room Visit",
+      "venue": "Unit Control Building-1"
+    },
+    {
+      "id": "d5-1300",
+      "start": "2027-01-05T13:00:00+05:30",
+      "end": "2027-01-05T14:00:00+05:30",
+      "title": "Lunch at Helipad",
+      "details": "Assessors, Guides & SMC Members. Co-ordinator: HR, BE & TAD"
+    },
+    {
+      "id": "d5-1500",
+      "start": "2027-01-05T15:00:00+05:30",
+      "end": "2027-01-05T16:00:00+05:30",
+      "title": "Parallel sessions",
+      "teams": [
+        {
+          "name": "Team A",
+          "title": "Maintenance & MTP",
+          "venue": "MTP Hall"
+        },
+        {
+          "name": "Team B",
+          "title": "Interaction with EMG Department",
+          "venue": "Sankalp Hall"
+        }
+      ]
+    },
+    {
+      "id": "d5-1600",
+      "start": "2027-01-05T16:00:00+05:30",
+      "end": "2027-01-05T17:30:00+05:30",
+      "title": "Parallel sessions",
+      "teams": [
+        {
+          "name": "Team A",
+          "title": "Interaction with HR Team",
+          "venue": "HOHR Office"
+        },
+        {
+          "name": "Team B",
+          "title": "Chemistry Department",
+          "venue": "Stage-II DMP"
+        }
+      ]
+    },
+    {
+      "id": "d5-1730",
+      "start": "2027-01-05T17:30:00+05:30",
+      "end": "2027-01-05T18:30:00+05:30",
+      "title": "Township Visit",
+      "details": "STP, Clubs, Stadium, Community Facilities, with TAD & HR"
+    },
+    {
+      "id": "d5-1830",
+      "start": "2027-01-05T18:30:00+05:30",
+      "end": "2027-01-05T20:30:00+05:30",
+      "title": "Internal Team Deliberations"
+    },
+    {
+      "id": "d5-2100",
+      "start": "2027-01-05T21:00:00+05:30",
+      "end": "2027-01-05T22:00:00+05:30",
+      "title": "Dinner Break"
+    },
+    {
+      "id": "d6-0930",
+      "start": "2027-01-06T09:30:00+05:30",
+      "end": "2027-01-06T11:30:00+05:30",
+      "title": "Parallel sessions",
+      "teams": [
+        {
+          "name": "Team A",
+          "title": "CSR-CD Interaction & EDC Visit"
+        },
+        {
+          "name": "Team B",
+          "title": "Fuel Management (MGR & CHP)"
+        }
+      ]
+    },
+    {
+      "id": "d6-1130",
+      "start": "2027-01-06T11:30:00+05:30",
+      "end": "2027-01-06T13:00:00+05:30",
+      "title": "Parallel sessions",
+      "teams": [
+        {
+          "name": "Team A",
+          "title": "Safety Management & Safety Park Visit"
+        },
+        {
+          "name": "Team B",
+          "title": "Ash Management, Ash Utilisation & Ash Dyke Visit"
+        }
+      ]
+    },
+    {
+      "id": "d6-1300",
+      "start": "2027-01-06T13:00:00+05:30",
+      "end": "2027-01-06T14:00:00+05:30",
+      "title": "Lunch at Guest House with Guides"
+    },
+    {
+      "id": "d6-1500",
+      "start": "2027-01-06T15:00:00+05:30",
+      "end": "2027-01-06T16:00:00+05:30",
+      "title": "Parallel sessions",
+      "teams": [
+        {
+          "name": "Team A",
+          "title": "Stores & Store Visit",
+          "venue": "HOD Office"
+        },
+        {
+          "name": "Team B",
+          "title": "Operations & EEMG",
+          "venue": "Sankalp Hall"
+        }
+      ]
+    },
+    {
+      "id": "d6-1600",
+      "start": "2027-01-06T16:00:00+05:30",
+      "end": "2027-01-06T17:00:00+05:30",
+      "title": "Parallel sessions",
+      "teams": [
+        {
+          "name": "Team A",
+          "title": "Medical Services & Hospital Visit"
+        },
+        {
+          "name": "Team B",
+          "title": "Commercial Department & Online Beneficiary Interaction",
+          "venue": "Sankalp Hall"
+        }
+      ]
+    },
+    {
+      "id": "d6-1700",
+      "start": "2027-01-06T17:00:00+05:30",
+      "end": "2027-01-06T18:00:00+05:30",
+      "title": "Visit to Vanita Samaj, Creche & Vanita Rasoi"
+    },
+    {
+      "id": "d6-1800",
+      "start": "2027-01-06T18:00:00+05:30",
+      "end": "2027-01-06T20:30:00+05:30",
+      "title": "Internal Team Deliberations"
+    },
+    {
+      "id": "d6-2030",
+      "start": "2027-01-06T20:30:00+05:30",
+      "end": "2027-01-06T22:00:00+05:30",
+      "title": "Ceremonial Dinner at IP Club",
+      "details": "With SMC Members, BE Coordinators, Union/Association Representatives and Welfare Bodies"
+    },
+    {
+      "id": "d7-0930",
+      "start": "2027-01-07T09:30:00+05:30",
+      "end": "2027-01-07T10:30:00+05:30",
+      "title": "Parallel sessions",
+      "teams": [
+        {
+          "name": "Team A",
+          "title": "Interaction with Female Employees & Young Executives",
+          "venue": "Third Floor Conference Hall"
+        },
+        {
+          "name": "Team B",
+          "title": "Interaction with Associations & Unions",
+          "venue": "Sankalp Hall"
+        }
+      ]
+    },
+    {
+      "id": "d7-1030",
+      "start": "2027-01-07T10:30:00+05:30",
+      "end": "2027-01-07T11:30:00+05:30",
+      "title": "Parallel sessions",
+      "teams": [
+        {
+          "name": "Team A",
+          "title": "Interaction with Welfare Bodies (EWA, Sports Council, Executive Club, Vice Presidents of Welfare Bodies)",
+          "venue": "Third Floor Conference Hall"
+        },
+        {
+          "name": "Team B",
+          "title": "Interaction with Vendors, Suppliers, Service Contractors",
+          "venue": "Sankalp Hall"
+        }
+      ]
+    },
+    {
+      "id": "d7-1130",
+      "start": "2027-01-07T11:30:00+05:30",
+      "end": "2027-01-07T12:30:00+05:30",
+      "title": "BE Department, QC & PC Teams"
+    },
+    {
+      "id": "d7-1230",
+      "start": "2027-01-07T12:30:00+05:30",
+      "end": "2027-01-07T13:30:00+05:30",
+      "title": "Contract Associates Cultural Programme",
+      "venue": "Sewa Bhawan / Library Auditorium"
+    },
+    {
+      "id": "d7-1330",
+      "start": "2027-01-07T13:30:00+05:30",
+      "end": "2027-01-07T14:30:00+05:30",
+      "title": "Lunch",
+      "venue": "Sewa Bhawan / Library Auditorium"
+    },
+    {
+      "id": "d7-1430",
+      "start": "2027-01-07T14:30:00+05:30",
+      "end": "2027-01-07T16:30:00+05:30",
+      "title": "Preparation of Feedback Report & Executive Summary"
+    },
+    {
+      "id": "d7-1630",
+      "start": "2027-01-07T16:30:00+05:30",
+      "end": "2027-01-07T17:15:00+05:30",
+      "title": "Closing Meeting",
+      "venue": "Sankalp Conference Hall"
+    },
+    {
+      "id": "d7-1715",
+      "start": "2027-01-07T17:15:00+05:30",
+      "onwards": true,
+      "title": "Internal Assessment Team Meeting"
+    },
+    {
+      "id": "d7-2100",
+      "start": "2027-01-07T21:00:00+05:30",
+      "end": "2027-01-07T22:00:00+05:30",
+      "title": "Dinner at Guest House"
+    },
+    {
+      "id": "sofi",
+      "day": "2027-01-08",
+      "title": "SOFI Finalization & Scoring",
+      "details": "Full day, full assessment team"
+    },
+    {
+      "id": "departure",
+      "day": "2027-01-09",
+      "title": "Departure of Assessors"
     }
   ],
   "announcements": []

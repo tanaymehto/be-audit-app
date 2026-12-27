@@ -50,7 +50,13 @@ async function apply(reminders: Reminder[], enabled: boolean): Promise<ReminderS
     await Notifications.scheduleNotificationAsync({
       identifier: PREFIX + r.eventId,
       content: { title: r.title, body: r.body, sound: true, data: { screen: 'schedule' } },
-      trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: r.fireAt, channelId: CHANNEL },
+      trigger: {
+        type: Notifications.SchedulableTriggerInputTypes.DATE,
+        date: r.fireAt,
+        channelId: CHANNEL,
+        // Ordinary Android alarms can run minutes late to save battery, too late for a 5-minute reminder.
+        delivery: 'alarmClock',
+      },
     });
   }
   return 'on';

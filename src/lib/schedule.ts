@@ -1,11 +1,16 @@
 // Plain logic with no React Native imports, so it can be tested with Node.
 
-export type ScheduleEvent = { id: string; start: string; title: string; end?: string; venue?: string; details?: string };
+export type TeamSession = { name: string; title: string; venue?: string };
+/** Has either a `start` time, which gets a reminder, or just a `day`, which doesn't. */
+export type ScheduleEvent = {
+  id: string; title: string; start?: string; day?: string; end?: string; onwards?: boolean;
+  venue?: string; details?: string; teams?: TeamSession[];
+};
 export type Announcement = { id: string; date: string; title: string; body?: string };
 export type Schedule = { version: number; events: ScheduleEvent[]; announcements: Announcement[] };
 export type Reminder = { eventId: string; fireAt: number; title: string; body: string };
 
-export const DAY_MS = 24 * 60 * 60 * 1000;
+export const REMINDER_MINUTES = 5;
 /** iOS keeps at most 64 pending local notifications per app. */
 export const MAX_REMINDERS = 60;
 
@@ -29,17 +34,28 @@ export function formatTime(ms: number): string {
   return `${h % 12 || 12}:${String(d.getUTCMinutes()).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}`;
 }
 
-/** One reminder per event, exactly 24 hours before it starts. Reminders already due are left out. */
+export const eventDay = (e: ScheduleEvent) => e.day ?? istDayKey(Date.parse(e.start!));
+
+export function eventTime(e: ScheduleEvent): string | null {
+  if (!e.start) return null;
+  const start = formatTime(Date.parse(e.start));
+  if (e.end) return `${start} – ${formatTime(Date.parse(e.end))}`;
+  return e.onwards ? `${start} onwards` : start;
+}
+
+/** One reminder per timed event, shortly before it starts. Reminders already due are left out. */
 export function planReminders(schedule: Schedule, now: number): Reminder[] {
   return schedule.events
+    .filter((e) => e.start)
     .map((e) => {
-      const start = Date.parse(e.start);
-      const where = e.venue ? ` · ${e.venue}` : '';
+      const start = Date.parse(e.start!);
+      const time = `Starts at ${formatTime(start)}`;
+      const teams = e.teams?.map((t) => `${t.name}: ${t.title}${t.venue ? `, ${t.venue}` : ''}`);
       return {
         eventId: e.id,
-        fireAt: start - DAY_MS,
-        title: `Tomorrow: ${e.title}`,
-        body: `${formatDay(start)} at ${formatTime(start)}${where}`,
+        fireAt: start - REMINDER_MINUTES * 60 * 1000,
+        title: `In ${REMINDER_MINUTES} minutes: ${e.title}`,
+        body: teams ? [time, ...teams].join('\n') : e.venue ? `${time} · ${e.venue}` : time,
       };
     })
     .filter((r) => r.fireAt > now)
@@ -53,6 +69,8 @@ const optionalText = (v: unknown) => v === undefined || typeof v === 'string';
 const isStamp = (v: unknown): v is string =>
   isText(v) && /T\d{2}:\d{2}(:\d{2})?(Z|[+-]\d{2}:\d{2})$/.test(v) && !Number.isNaN(Date.parse(v));
 
+const isDay = (v: unknown) => isText(v) && /^\d{4}-\d{2}-\d{2}$/.test(v) && !Number.isNaN(Date.parse(v));
+
 /** Returns the schedule if every entry is valid, otherwise null. */
 export function parseSchedule(data: unknown): Schedule | null {
   if (typeof data !== 'object' || data === null) return null;
@@ -60,9 +78,14 @@ export function parseSchedule(data: unknown): Schedule | null {
   if (typeof version !== 'number' || !Array.isArray(events) || !Array.isArray(announcements)) return null;
   const ids = new Set<string>();
   for (const e of events) {
-    if (!e || !isText(e.id) || ids.has(e.id) || !isText(e.title) || !isStamp(e.start)) return null;
+    if (!e || !isText(e.id) || ids.has(e.id) || !isText(e.title)) return null;
+    if (e.day === undefined ? !isStamp(e.start) : e.start !== undefined || !isDay(e.day)) return null;
     if (e.end !== undefined && !isStamp(e.end)) return null;
     if (!optionalText(e.venue) || !optionalText(e.details)) return null;
+    if (e.teams !== undefined) {
+      if (!Array.isArray(e.teams)) return null;
+      if (!e.teams.every((t: any) => t && isText(t.name) && isText(t.title) && optionalText(t.venue))) return null;
+    }
     ids.add(e.id);
   }
   for (const a of announcements) {

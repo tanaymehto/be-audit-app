@@ -1,6 +1,6 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import { Image, StyleSheet, Text, View } from 'react-native';
-import { station, team, type Person } from '../../content/content';
+import { team, type Person } from '../../content/content';
 import { Page, Pending } from '../components/ui';
 import { color, font } from '../lib/theme';
 
@@ -22,7 +22,6 @@ function Lead({ person }: { person: Person }) {
       <Text maxFontSizeMultiplier={1.2} style={styles.leadName}>{person.name}</Text>
       <View style={styles.badge}>
         <Text maxFontSizeMultiplier={1.1} style={styles.badgeText}>{person.role}</Text>
-        <Text maxFontSizeMultiplier={1.1} style={styles.badgeText}>{person.year}</Text>
       </View>
     </View>
   );
@@ -33,7 +32,7 @@ function Member({ person }: { person: Person }) {
     <View style={styles.member}>
       <View style={styles.memberPhoto}><Portrait person={person} ring={2.5} /></View>
       <Text maxFontSizeMultiplier={1.1} style={styles.memberName}>{person.name}</Text>
-      <Text maxFontSizeMultiplier={1.1} style={styles.memberRole}>{person.role}{'\n'}{person.year}</Text>
+      <Text maxFontSizeMultiplier={1.1} style={styles.memberRole}>{person.role}</Text>
     </View>
   );
 }
@@ -43,8 +42,7 @@ export default function Team() {
   return (
     <Page>
       <View style={styles.banner}>
-        <Text style={styles.bannerSmall}>{station.name} welcomes</Text>
-        <Text style={styles.bannerBig}>BE Assessment Team</Text>
+        <Image source={require('../../assets/team/banner.png')} style={styles.bannerImage} accessibilityLabel="NTPC Singrauli welcomes BE Assessment Team" />
       </View>
       <View style={styles.leads}>
         {team.slice(0, LEADS).map((p) => <Lead key={p.name} person={p} />)}
@@ -59,9 +57,9 @@ export default function Team() {
 const card = { backgroundColor: color.card, borderRadius: 14, borderWidth: 1, borderColor: color.line } as const;
 
 const styles = StyleSheet.create({
-  banner: { backgroundColor: color.navy, borderRadius: 14, borderBottomWidth: 4, borderBottomColor: '#E8B021', paddingVertical: 12, alignItems: 'center' },
-  bannerSmall: { fontFamily: font.semi, fontSize: 14, lineHeight: 21, color: '#fff' },
-  bannerBig: { fontFamily: font.bold, fontSize: 20, lineHeight: 29, color: color.yellow },
+  // Runs edge to edge, past the page padding.
+  banner: { aspectRatio: 1055 / 176, marginTop: -16, marginHorizontal: -16 },
+  bannerImage: { width: '100%', height: '100%' },
   ring: { width: '100%', aspectRatio: 1, borderRadius: 999 },
   photo: { width: '100%', height: '100%', borderRadius: 999 },
   leads: { flexDirection: 'row', gap: 12 },

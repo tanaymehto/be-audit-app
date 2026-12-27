@@ -11,11 +11,11 @@ Android and iPhone app for the Business Excellence Assessment at NTPC Singrauli,
 | Plant and guest house pins | `siteLocations` in `content/content.ts` |
 | PDFs | put the file in `documents/`, then set `file: require('../documents/<name>.pdf')` in `content/content.ts` |
 
-Each schedule entry needs a unique `id`, a `title` and a `start` with its time zone, such as `2027-01-03T08:30:00+05:30`. `end`, `venue` and `details` are optional.
+Each schedule entry needs a unique `id`, a `title`, and either a `start` with its time zone, such as `2027-01-05T08:30:00+05:30`, or a `day`, such as `2027-01-03`, if it has no set time. `end`, `onwards`, `venue`, `details` and `teams` are optional.
 
 ## Reminders
 
-Each phone schedules its own notification 24 hours before every schedule entry. No server is needed, and reminders arrive offline and after a restart. Android may deliver them a little late to save battery.
+Each phone schedules its own notification 5 minutes before every schedule entry that has a `start` time. No server is needed, and reminders arrive offline and after a restart. On Android they are set as exact alarms, so phones may show an alarm icon in the status bar. Google Play limits the `USE_EXACT_ALARM` permission to alarm and calendar apps, so review it before publishing there.
 
 By default the schedule is fixed when the app is built. To change it on installed phones, host `schedule.json` at a public HTTPS address and set that as `extra.scheduleUrl` in `app.json` before building. Raise `version` in the file with every change. Phones pick it up the next time the app is opened.
 

@@ -6,8 +6,10 @@ import { formatDay, formatTime } from '../../lib/schedule';
 import { useSchedule } from '../../lib/ScheduleProvider';
 import { color } from '../../lib/theme';
 
+const SHOWN = 4;
+
 const statusText = {
-  on: 'You get a notification one day before each item on the schedule.',
+  on: 'You get a notification 5 minutes before each session on the schedule.',
   off: 'Reminders are turned off on this phone.',
   blocked: 'Notifications are blocked for this app. Allow them in your phone settings to get reminders.',
   unsupported: 'Reminders work in the Android and iPhone apps, not in this browser preview.',
@@ -37,13 +39,14 @@ export default function Updates() {
         <>
           <Text style={ui.heading}>Upcoming reminders</Text>
           {reminders.length === 0 && <Text style={ui.body}>No reminders left to send.</Text>}
-          {reminders.map((r) => (
+          {reminders.slice(0, SHOWN).map((r) => (
             <Card key={r.eventId}>
               <Text style={ui.time}>{formatDay(r.fireAt)}, {formatTime(r.fireAt)}</Text>
               <Text style={ui.h2}>{r.title}</Text>
               <Text style={ui.small}>{r.body}</Text>
             </Card>
           ))}
+          {reminders.length > SHOWN && <Text style={ui.small}>And {reminders.length - SHOWN} more, one for each session on the schedule.</Text>}
         </>
       )}
 
