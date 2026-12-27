@@ -17,7 +17,8 @@ export const assessmentDays = [
 export type Person = { name: string; role: string; photo: number };
 export type Contact = { name: string; role?: string; phone: string };
 export type Section = { heading: string; body: string };
-export type Place = { name: string; description: string; distance?: string; mapQuery?: string };
+/** `mapId` is the Google Maps place ID, so the link opens that exact pin. Without it the link is a search for `mapQuery`. */
+export type Place = { name: string; description?: string; photo: number; mapQuery: string; mapId?: string };
 
 export const welcome: { name: string; designation: string; paragraphs: string[] } = {
   name: '',
@@ -58,7 +59,21 @@ export const siteLocations: SiteLocation[] = [
     longitude: 82.6872598,
   },
 ];
-export const places: Place[] = [];
+export const places: Place[] = [
+  { name: "Jwalamukhi Temple", description: "Revered spiritual destination for peace and divine blessings", photo: require('../assets/places/jwalamukhi.jpg'), mapQuery: "Jwalamukhi Temple, Shaktinagar", mapId: "ChIJSQU5a00wjzkRZI0rh-Idy5E" },
+  { name: "Mada Caves", description: "A historical treasure with ancient rock-cut caves", photo: require('../assets/places/mada.jpg'), mapQuery: "Caves of Mada, Singrauli", mapId: "ChIJefzSeB61iDkRj-sjyfRZCLs" },
+  { name: "Mudwani Dam", description: "A scenic eco-park and picnic spot amidst nature", photo: require('../assets/places/mudwani.jpg'), mapQuery: "Mudwani Dam Eco Park, Jayant", mapId: "ChIJsdi8NeAxjzkRSj3FASi9IKw" },
+  { name: "Rihand Dam", description: "An engineering marvel with breathtaking views", photo: require('../assets/places/rihand.jpg'), mapQuery: "Rihand Dam, Pipari", mapId: "ChIJL7ttEzzajjkRoBaDut_GJZ4" },
+  { name: "Rakasganda Waterfall", description: "A refreshing retreat in nature's lap", photo: require('../assets/places/rakasganda.jpg'), mapQuery: "Rakasganda Waterfall, Chhattisgarh", mapId: "ChIJTRDwOgfSiDkRdZT5N_5wuso" },
+  { name: "Rose Garden", description: "A vibrant garden to relax and rejuvenate", photo: require('../assets/places/rose.jpg'), mapQuery: "Rose Garden, Jayant, Singrauli", mapId: "ChIJSXONI9EwjzkRw2YS7713lE4" },
+  { name: "Vindhyachal Lake Park", description: "A serene waterfront for leisure and recreation", photo: require('../assets/places/vindhyachal.jpg'), mapQuery: "Lake Park NTPC Vindhyanagar", mapId: "ChIJxZy9BDQxjzkRjiR7hiGzlzA" },
+  { name: "Buddha Park", description: "A tranquil place for peace and positivity", photo: require('../assets/places/buddha.jpg'), mapQuery: "Buddha temple, Sasan power plant, Singrauli", mapId: "ChIJYzOeWQDLiDkRPfOrVNJxvgc" },
+];
+
+export const excursions: Place[] = [
+  { name: "Shri Kashi Vishwanath Temple, Varanasi", photo: require('../assets/places/kashi.jpg'), mapQuery: "Shri Kashi Vishwanath Temple, Varanasi", mapId: "ChIJFwuU7iEujjkRE3v7zU8OYEg" },
+  { name: "Ram Mandir, Lucknow", photo: require('../assets/places/ram.jpg'), mapQuery: "Ram Mandir, Lucknow" },
+];
 export const about: Section[] = [];
 
 export type DocumentId = 'nbem' | 'position-report' | 'shakti';

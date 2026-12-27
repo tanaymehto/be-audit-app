@@ -19,3 +19,7 @@ export function formatDistance(metres: number): string {
 /** Google Maps directions. Leaving out the origin makes it start from the phone's live location. */
 export const directionsUrl = (to: Point) =>
   `https://www.google.com/maps/dir/?api=1&destination=${to.latitude},${to.longitude}&travelmode=driving`;
+
+/** Opens a place in Google Maps: the exact pin when its place ID is known, otherwise a search. */
+export const placeUrl = (query: string, placeId?: string) =>
+  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}${placeId ? `&query_place_id=${placeId}` : ''}`;
