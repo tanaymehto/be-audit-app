@@ -130,9 +130,43 @@ export const places: Place[] = [
 
 export const excursions: Place[] = [
   { name: "Shri Kashi Vishwanath Temple, Varanasi", photo: require('../assets/places/kashi.jpg'), mapQuery: "Shri Kashi Vishwanath Temple, Varanasi", mapId: "ChIJFwuU7iEujjkRE3v7zU8OYEg" },
-  { name: "Ram Mandir, Lucknow", photo: require('../assets/places/ram.jpg'), mapQuery: "Ram Mandir, Lucknow" },
+  { name: "Ram Mandir, Ayodhya", photo: require('../assets/places/ram.jpg'), mapQuery: "Shree Ram Janmabhoomi Temple, Ayodhya", mapId: "ChIJv_B5MM0HmjkR3Kk7siPoiVU" },
 ];
-export const about: Section[] = [];
+// Every figure here comes from the BE Position Report 2025-26 (page numbers are the PDF's).
+export const about = {
+  title: 'About NTPC Singrauli',
+  subtitle: 'Mother Plant & Flagship Station of NTPC',
+  sections: [
+    {
+      heading: 'Where NTPC began',
+      body: 'On 13 February 1982, NTPC’s first generating unit was commissioned here at Shaktinagar. More than four decades later, our 2,000 MW station still delivers reliable power to the nation.', // p4, p8
+    },
+    {
+      heading: 'A legacy that still competes',
+      body: 'Most of our units are over 40 years old, yet we ranked 6th among all NTPC stations in plant load factor in FY 2025-26. We achieved 79.32%, against 72.04% for NTPC’s coal fleet and 63.2% for coal stations across India. Disciplined maintenance, timely modernisation and a committed team keep us running alongside much newer stations.', // p4, p9, p170, p174
+    },
+  ],
+  highlightsTitle: 'FY 2025-26 at a glance',
+  highlights: [
+    { value: '6th', label: 'in PLF among NTPC stations' }, // p4, p170
+    { value: 'Excellent', label: 'MoU rating' }, // p4, p170
+    { value: 'Zero', label: 'fatalities and lost-time injuries' }, // p4, p173
+    { value: 'Nil', label: 'under-recovery of fixed cost' }, // p4, p170
+  ],
+  awardsTitle: 'Recognised for excellence',
+  awards: [ // p8
+    'Excellent Energy Efficient Plant of the Year 2025',
+    'Sustainable Performance – Plant of the Year 2025',
+    'CII EHS Award – Gold',
+    'GEEF Global Sustainability Award 2025',
+    'BE Gold for CSR-CD, third year in a row',
+  ],
+  future: {
+    heading: 'Ready for the next chapter',
+    body: 'Two 800 MW ultra-supercritical units are now being built. They will take Singrauli to 3,600 MW, so the station that started NTPC’s journey will help power its future.', // p4, p8
+  },
+  tagline: 'Singrauli Shines, Excellence Defines',
+};
 
 export type DocumentId = 'nbem' | 'position-report' | 'shakti';
 export type AppDocument = { id: DocumentId; title: string; description: string; fileName: string; file: number | null };
