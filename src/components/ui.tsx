@@ -5,6 +5,9 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { Section } from '../../content/content';
 import { color, font } from '../lib/theme';
 
+export const PAGE_PADDING = 16;
+export const PAGE_MAX_WIDTH = 680;
+
 export type IconName = ComponentProps<typeof MaterialCommunityIcons>['name'];
 
 export function Page({ children }: { children: ReactNode }) {
@@ -50,7 +53,7 @@ export function Sections({ items }: { items: Section[] }) {
 }
 
 export const ui = StyleSheet.create({
-  page: { padding: 16, gap: 12, width: '100%', maxWidth: 680, alignSelf: 'center' },
+  page: { padding: PAGE_PADDING, gap: 12, width: '100%', maxWidth: PAGE_MAX_WIDTH, alignSelf: 'center' },
   card: { backgroundColor: color.card, borderRadius: 14, borderWidth: 1, borderColor: color.line, padding: 16, gap: 6 },
   h2: { fontFamily: font.bold, fontSize: 16, lineHeight: 23, color: color.ink },
   body: { fontFamily: font.regular, fontSize: 15, lineHeight: 23, color: color.text },

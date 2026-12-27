@@ -1,6 +1,7 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import { Image, StyleSheet, Text, View } from 'react-native';
 import { team, type Person } from '../../content/content';
+import { Banner } from '../components/Banner';
 import { Page, Pending } from '../components/ui';
 import { color, font } from '../lib/theme';
 
@@ -41,9 +42,7 @@ export default function Team() {
   if (team.length === 0) return <Page><Pending icon="account-group-outline" what="The assessment team" /></Page>;
   return (
     <Page>
-      <View style={styles.banner}>
-        <Image source={require('../../assets/team/banner.png')} style={styles.bannerImage} accessibilityLabel="NTPC Singrauli welcomes BE Assessment Team" />
-      </View>
+      <Banner source={require('../../assets/team/banner.png')} ratio={1055 / 176} label="NTPC Singrauli welcomes BE Assessment Team" />
       <View style={styles.leads}>
         {team.slice(0, LEADS).map((p) => <Lead key={p.name} person={p} />)}
       </View>
@@ -57,9 +56,6 @@ export default function Team() {
 const card = { backgroundColor: color.card, borderRadius: 14, borderWidth: 1, borderColor: color.line } as const;
 
 const styles = StyleSheet.create({
-  // Runs edge to edge, past the page padding.
-  banner: { aspectRatio: 1055 / 176, marginTop: -16, marginHorizontal: -16 },
-  bannerImage: { width: '100%', height: '100%' },
   ring: { width: '100%', aspectRatio: 1, borderRadius: 999 },
   photo: { width: '100%', height: '100%', borderRadius: 999 },
   leads: { flexDirection: 'row', gap: 12 },
