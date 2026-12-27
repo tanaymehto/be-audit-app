@@ -147,7 +147,7 @@ export const about = {
     },
     {
       heading: 'A legacy that still shines',
-      body: 'Decades on, we still stand alongside NTPC’s newest stations. Disciplined maintenance, timely modernisation and a committed team keep us strong, and new units are now being built for the future.',
+      body: 'Decades on, with a present capacity of 2,000 MW, we still stand alongside NTPC’s newest stations. Disciplined maintenance, timely modernisation and a committed team keep us strong, and new 2×800 MW units are now being built for the future.',
     },
   ],
   tagline: 'Singrauli Shines, Excellence Defines',
