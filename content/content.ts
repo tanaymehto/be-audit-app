@@ -15,15 +15,29 @@ export const assessmentDays = [
 ];
 
 export type Person = { name: string; role: string; photo: number };
-export type Contact = { name: string; role?: string; phone: string };
+/** `extensions` are short internal numbers, shown as text because a mobile phone can't dial them. */
+export type Contact = { name: string; role?: string; phones: string[]; extensions?: string[] };
+export type ContactGroup = { title: string; contacts: Contact[] };
 export type Section = { heading: string; body: string };
 /** `mapId` is the Google Maps place ID, so the link opens that exact pin. Without it the link is a search for `mapQuery`. */
 export type Place = { name: string; description?: string; photo: number; mapQuery: string; mapId?: string };
 
-export const welcome: { name: string; designation: string; paragraphs: string[] } = {
-  name: '',
-  designation: 'Business Unit Head, NTPC Singrauli',
-  paragraphs: [],
+export const welcome = {
+  name: 'Evani Prabhakara Rao',
+  designation: 'ED & HOP (Singrauli)',
+  photo: require('../assets/welcome/head.jpg') as number,
+  greeting: 'Dear BE Assessment Team,',
+  // Text between ** marks is shown in bold.
+  paragraphs: [
+    'It gives me immense pleasure to welcome you and the entire Peer Assessment Team to NTPC Singrauli for the **Business Excellence Assessment 2025–26.**',
+    'Guided by our motto, **“Singrauli Shines, Excellence Defines”**, we continuously strive for excellence through innovation, operational performance, sustainability and stakeholder engagement.',
+    'We consider this assessment a valuable opportunity for introspection and learning. Your experience, objective evaluation and constructive insights will help us identify areas for improvement and further strengthen our Business Excellence journey.',
+    'We look forward to meaningful interactions during your visit and hope your stay at Singrauli will be both professionally enriching and personally pleasant.',
+    'It is our privilege to host you, and we sincerely appreciate your valuable time and contribution.',
+  ],
+  highlight: 'Together, let us learn, evolve and set new benchmarks of excellence.',
+  closing: 'Wishing you and the entire team a productive and memorable visit to NTPC Singrauli.',
+  signOff: 'Warm regards,',
 };
 
 /** The first two are shown large; everyone after them shares one row. */
@@ -35,7 +49,51 @@ export const team: Person[] = [
   { name: 'Mr. Amar Kumar Prasad', role: 'Assessor', photo: require('../assets/team/prasad.jpg') },
   { name: 'Mr. Shailendra Bhardwaj', role: 'Assessor', photo: require('../assets/team/bhardwaj.jpg') },
 ];
-export const contacts: Contact[] = [];
+export const contactGroups: ContactGroup[] = [
+  {
+    title: 'Station Leadership',
+    contacts: [
+      { name: 'E. Prabhakara Rao', role: 'ED (Head of Project)', phones: ['9650990168'] },
+      { name: 'Rasmiranjan Mohanty', role: 'GM (Project)', phones: ['9437049116'] },
+      { name: 'Agam Prakash Tiwari', role: 'GM (O&M)', phones: ['9650996227'] },
+      { name: 'Avaneesh Kumar Singh', role: 'GM (TS)', phones: ['9650993433'] },
+      { name: 'Anjan Pal', role: 'GM (Opn & FM)', phones: ['9650993022'] },
+      { name: 'Soumitra Ghosh', role: 'GM (Maint & Adm)', phones: ['6290444386'] },
+      { name: 'Dr Vertika Kulshrestha', role: 'CMO', phones: ['8004948976'] },
+      { name: 'Pranav Verma', role: 'HOHR', phones: ['9431005999'] },
+    ],
+  },
+  {
+    title: 'BE Coordinators',
+    contacts: [
+      { name: 'Anjana Bhardwaj', role: 'DGM (Chemistry)', phones: ['9406712727'] },
+      { name: 'Khushboo Yadav', role: 'Chemistry', phones: ['9711479606'] },
+      { name: 'Atul Kumar Tiwari', role: 'Chemistry', phones: ['9806330987', '6261804986'] },
+    ],
+  },
+  {
+    title: 'Shadow Officers',
+    contacts: [
+      { name: 'Ashish Mehto', role: 'DGM (P&S)', phones: ['9424141722'] },
+      { name: 'Prashant Mishra', role: 'DGM (AHD)', phones: ['9650025046'] },
+      { name: 'Rahul Prasad', role: 'DGM (HR)', phones: ['9434097892'] },
+      { name: 'Vikram Pratap', role: 'DGM (C&M)', phones: ['9471001348'] },
+      { name: 'Chetan Shukla', role: 'Sr. Asst. Eng. (MGR)', phones: ['7588691244'] },
+    ],
+  },
+  {
+    title: 'Other Important Numbers',
+    contacts: [
+      { name: 'IT Support', phones: ['8417931403'] },
+      { name: 'Hospital Emergency', phones: ['7521001704'] },
+      { name: 'Fire Station', phones: ['8188054605'], extensions: ['6101', '6666', '7555', '6794'] },
+      { name: 'Ambulance (Plant)', phones: ['7521001702'], extensions: ['6102', '6852'] },
+      { name: 'Ambulance (Township)', phones: ['7521001703'], extensions: ['6800', '7800'] },
+      { name: 'Safety Control Room', phones: [], extensions: ['6103'] },
+      { name: 'Shift In-Charge / Control Room', phones: ['9696953340', '8188040102'], extensions: ['6099', '6009', '6660'] },
+    ],
+  },
+];
 export const siteInfo: Section[] = [];
 
 export type SiteLocation = { id: string; name: string; place: string; address: string; latitude: number; longitude: number };
