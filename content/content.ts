@@ -138,16 +138,16 @@ export const about = {
   subtitle: 'Mother Plant of NTPC',
   sections: [
     {
-      heading: 'Our location',
-      body: 'We are at Shaktinagar in Sonebhadra, Uttar Pradesh, the “Energy Capital of India”, about 230 km from Varanasi. Coal comes from the neighbouring NCL mines, and water from the Rihand reservoir, Govind Ballabh Pant Sagar.',
+      heading: 'Our Location',
+      body: 'Located at Shaktinagar, Sonbhadra (Uttar Pradesh), NTPC Singrauli stands in India’s energy-rich Singrauli region, approximately 230 km from Varanasi. With coal sourced from neighbouring NCL mines and water from Govind Ballabh Pant Sagar (Rihand Reservoir), the station benefits from a strategically important location.',
     },
     {
-      heading: 'Where NTPC began',
-      body: 'NTPC’s first generating unit started here on 13 February 1982. Every NTPC station that followed is part of the journey that began at Singrauli.',
+      heading: 'Our Proud Legacy',
+      body: 'On 13 February 1982, NTPC’s first generating unit began its journey at Singrauli, marking a historic milestone in India’s power sector. As NTPC’s first power station, Singrauli laid the foundation for an organisation that would grow into one of India’s leading power producers.',
     },
     {
-      heading: 'A legacy that still shines',
-      body: 'Decades on, with a present capacity of 2,000 MW, we still stand alongside NTPC’s newest stations. Disciplined maintenance, timely modernisation and a committed team keep us strong, and new 2×800 MW units are now being built for the future.',
+      heading: 'Powering Tomorrow',
+      body: 'With 2,000 MW of installed capacity, NTPC Singrauli continues to demonstrate the strength of its legacy through operational excellence, disciplined maintenance and continuous modernisation. Building on over four decades of experience, the station is preparing for its next chapter with the addition of 2 × 800 MW units under Stage III.',
     },
   ],
   tagline: 'Singrauli Shines Excellence Defines',
